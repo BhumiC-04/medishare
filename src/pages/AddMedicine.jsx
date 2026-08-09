@@ -73,6 +73,7 @@ export default function AddMedicine() {
                 name="medicineName"
                 className="ui-input"
                 placeholder="e.g. Paracetamol 500mg"
+                value={formData.medicineName}
                 onChange={handleChange}
               />
             </div>
@@ -86,6 +87,7 @@ export default function AddMedicine() {
                   name="quantity"
                   className="ui-input"
                   placeholder="2 strips, 1 bottle…"
+                  value={formData.quantity}
                   onChange={handleChange}
                 />
               </div>
@@ -96,7 +98,10 @@ export default function AddMedicine() {
                   type="date"
                   name="expiryDate"
                   className="ui-input"
+                  value={formData.expiryDate}
+                  min={new Date().toISOString().split('T')[0]}
                   onChange={handleChange}
+                  onClick={(e) => e.target.showPicker && e.target.showPicker()}
                 />
               </div>
             </div>
@@ -107,6 +112,7 @@ export default function AddMedicine() {
                 <select
                   name="condition"
                   className="ui-input"
+                  value={formData.condition}
                   onChange={handleChange}
                 >
                   <option>Sealed Strip</option>
@@ -123,6 +129,7 @@ export default function AddMedicine() {
                   name="city"
                   className="ui-input"
                   placeholder="Mumbai, 400001…"
+                  value={formData.city}
                   onChange={handleChange}
                 />
               </div>
@@ -135,6 +142,7 @@ export default function AddMedicine() {
                 rows="3"
                 className="ui-input"
                 placeholder="Any extra details about the medicine…"
+                value={formData.description}
                 onChange={handleChange}
                 style={{ resize: 'vertical', lineHeight: 1.6 }}
               />
